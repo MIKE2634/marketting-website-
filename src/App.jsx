@@ -588,135 +588,189 @@ export default function App() {
           </div>
         </header>
 
-        <main className="main form-wrap">
+        <main className="main order-main">
           <button className="link-back" onClick={startOver}>← Back to homepage</button>
-          <h2 className="section-title">
-            {isBuy && "Tell us what you saw we advertised on Facebook"}
-            {isSell && "Sell a second-hand item to us"}
-            {isSwap && "Swap your item with us"}
-          </h2>
-          <p className="muted" style={{ marginTop: -8, marginBottom: 18 }}>
-            {isBuy && "Tell us which item you saw us advertising on Facebook. We will confirm availability and deliver it anywhere in the UK."}
-            {isSell && "Describe the second-hand item you want to sell to us. We will review it and come back with a fair offer."}
-            {isSwap && "Tell us the item you want to swap and what you would like in return. We will be in touch to arrange it."}
-          </p>
 
-          {isBuy && (
-            <div className="pay-banner">
-              <span className="pay-banner-icon">💳</span>
-              <div>
-                <b>You only pay after we deliver — no delivery fee</b>
-                <p>No upfront payment, and delivery is free. You pay once your item has arrived.</p>
-              </div>
-            </div>
-          )}
+          <div className="order-head">
+            <span className="order-eyebrow">
+              {isBuy && "🛒 Buy from us"}
+              {isSell && "💵 Sell to us"}
+              {isSwap && "🔁 Swap with us"}
+            </span>
+            <h2 className="order-title">
+              {isBuy && "Tell us what you saw we advertised on Facebook"}
+              {isSell && "Sell a second-hand item to us"}
+              {isSwap && "Swap your item with us"}
+            </h2>
+            <p className="order-sub">
+              {isBuy && "Tell us which item you saw us advertising on Facebook. We'll confirm availability and deliver it anywhere in the UK."}
+              {isSell && "Describe the second-hand item you want to sell to us. We'll review it and come back with a fair offer."}
+              {isSwap && "Tell us the item you want to swap and what you'd like in return. We'll be in touch to arrange it."}
+            </p>
+          </div>
 
-          <form className="form form-wide" onSubmit={submitOrder}>
-            <label>
-              {isBuy ? "What item did you see us advertising on Facebook?" : "What item do you want to " + (isSell ? "sell" : "swap") + "?"}
-              <input name="itemName" required value={data.itemName} onChange={change} placeholder="e.g. iPhone 12 Pro, 128GB" />
-            </label>
+          <form className="order-form-v2" onSubmit={submitOrder}>
+            {/* ---------- Section 1: About the item ---------- */}
+            <fieldset className="form-section section-item">
+              <legend>
+                <span className="legend-icon">📦</span>
+                <span>About the item</span>
+              </legend>
 
-            {!isBuy && (
-              <label>
-                Condition
-                <select name="itemCondition" required value={data.itemCondition} onChange={change}>
-                  <option value="">Select condition</option>
-                  {CONDITIONS.map((c) => <option key={c}>{c}</option>)}
-                </select>
+              <label className="field field-wide">
+                <span className="field-label">
+                  {isBuy ? "What item did you see us advertising on Facebook?" : `What item do you want to ${isSell ? "sell" : "swap"}?`}
+                </span>
+                <input
+                  name="itemName"
+                  required
+                  value={data.itemName}
+                  onChange={change}
+                  placeholder="e.g. iPhone 12 Pro, 128GB"
+                />
               </label>
-            )}
 
-            <label>
-              {priceLabel}
-              <input name="price" required value={data.price} onChange={change} placeholder={pricePlaceholder} />
-            </label>
-
-            <label>
-              Description
-              <textarea
-                name="itemDescription" rows="4" required value={data.itemDescription} onChange={change}
-                placeholder={
-                  isBuy
-                    ? "Any extra details — colour, storage, model, anything you remember from our advert."
-                    : isSwap
-                    ? "Model, colour, any faults, accessories included, and what you would like in exchange."
-                    : "Model, colour, any faults, accessories included, how long you have had it."
-                }
-              />
-            </label>
-
-            <div className="upload-block">
-              <div className="upload-label">
-                <span>Add a screenshot of the product <em>(optional)</em></span>
-                <small>If you have the Facebook advert screenshot, attach it here — helps us match your item faster.</small>
-              </div>
-
-              {screenshot ? (
-                <div className="upload-preview">
-                  <img src={screenshot.previewUrl} alt="Product screenshot preview" />
-                  <div className="upload-preview-info">
-                    <b>{screenshot.file.name}</b>
-                    <span>{(screenshot.file.size / 1024).toFixed(0)} KB</span>
-                  </div>
-                  <button type="button" className="upload-remove" onClick={removeScreenshot} aria-label="Remove screenshot">
-                    <X size={16} />
-                  </button>
-                </div>
-              ) : (
-                <label
-                  className={`upload-drop ${isDragging ? "upload-dragging" : ""}`}
-                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                  onDragLeave={() => setIsDragging(false)}
-                  onDrop={handleDrop}
-                >
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFilePick}
-                    hidden
-                  />
-                  <ImagePlus size={26} />
-                  <b>Click to upload or drag & drop</b>
-                  <span>PNG, JPG or WEBP — up to 5 MB</span>
+              {!isBuy && (
+                <label className="field">
+                  <span className="field-label">Condition</span>
+                  <select name="itemCondition" required value={data.itemCondition} onChange={change}>
+                    <option value="">Select condition</option>
+                    {CONDITIONS.map((c) => <option key={c}>{c}</option>)}
+                  </select>
                 </label>
               )}
-            </div>
 
-            {isBuy && (
-              <label>
-                Did you see this item on our Facebook page?
-                <select name="seenOnFacebook" value={data.seenOnFacebook} onChange={change}>
-                  <option value="yes">Yes, I saw it on Facebook</option>
-                  <option value="no">No, I heard about you another way</option>
-                </select>
+              <label className="field">
+                <span className="field-label">{priceLabel}</span>
+                <input
+                  name="price"
+                  required
+                  value={data.price}
+                  onChange={change}
+                  placeholder={pricePlaceholder}
+                />
               </label>
-            )}
 
-            <hr className="hr" />
+              <label className="field field-wide">
+                <span className="field-label">Description</span>
+                <textarea
+                  name="itemDescription"
+                  rows="4"
+                  required
+                  value={data.itemDescription}
+                  onChange={change}
+                  placeholder={
+                    isBuy
+                      ? "Any extra details — colour, storage, model, anything you remember from our advert."
+                      : isSwap
+                      ? "Model, colour, any faults, accessories included, and what you'd like in exchange."
+                      : "Model, colour, any faults, accessories included, how long you've had it."
+                  }
+                />
+              </label>
 
-            <label>Full name<input name="name" required value={data.name} onChange={change} placeholder="Jane Doe" /></label>
-            <label>Email<input name="email" type="email" required value={data.email} onChange={change} placeholder="jane@email.co.uk" /></label>
-            <label>Phone<input name="phone" type="tel" required value={data.phone} onChange={change} placeholder="+44 7700 900000" /></label>
-            <label>
-              {isBuy ? "Delivery address" : "Collection address"}
-              <textarea name="address" rows="3" required value={data.address} onChange={change} placeholder="House number & street, Town/City, Postcode" />
-            </label>
+              {isBuy && (
+                <label className="field field-wide">
+                  <span className="field-label">Did you see this item on our Facebook page?</span>
+                  <select name="seenOnFacebook" value={data.seenOnFacebook} onChange={change}>
+                    <option value="yes">Yes, I saw it on Facebook</option>
+                    <option value="no">No, I heard about you another way</option>
+                  </select>
+                </label>
+              )}
 
-            <button className="btn-primary" type="submit">
+              {/* Screenshot upload */}
+              <div className="upload-block field-wide">
+                <div className="upload-label">
+                  <span>Add a screenshot of the product <em>(optional)</em></span>
+                  <small>Have the Facebook advert screenshot? Attach it here — helps us match your item faster.</small>
+                </div>
+
+                {screenshot ? (
+                  <div className="upload-preview">
+                    <img src={screenshot.previewUrl} alt="Product screenshot preview" />
+                    <div className="upload-preview-info">
+                      <b>{screenshot.file.name}</b>
+                      <span>{(screenshot.file.size / 1024).toFixed(0)} KB</span>
+                    </div>
+                    <button type="button" className="upload-remove" onClick={removeScreenshot} aria-label="Remove screenshot">
+                      <X size={16} />
+                    </button>
+                  </div>
+                ) : (
+                  <label
+                    className={`upload-drop ${isDragging ? "upload-dragging" : ""}`}
+                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={handleDrop}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFilePick}
+                      hidden
+                    />
+                    <ImagePlus size={26} />
+                    <b>Click to upload or drag & drop</b>
+                    <span>PNG, JPG or WEBP — up to 5 MB</span>
+                  </label>
+                )}
+              </div>
+            </fieldset>
+
+            {/* ---------- Section 2: About you ---------- */}
+            <fieldset className="form-section section-contact">
+              <legend>
+                <span className="legend-icon">🙋</span>
+                <span>About you</span>
+              </legend>
+
+              <label className="field field-wide">
+                <span className="field-label">Full name</span>
+                <input name="name" required value={data.name} onChange={change} placeholder="Jane Doe" />
+              </label>
+
+              <label className="field">
+                <span className="field-label">Email</span>
+                <input name="email" type="email" required value={data.email} onChange={change} placeholder="jane@email.co.uk" />
+              </label>
+
+              <label className="field">
+                <span className="field-label">Phone</span>
+                <input name="phone" type="tel" required value={data.phone} onChange={change} placeholder="+44 7700 900000" />
+              </label>
+            </fieldset>
+
+            {/* ---------- Section 3: Address ---------- */}
+            <fieldset className="form-section section-address">
+              <legend>
+                <span className="legend-icon">📍</span>
+                <span>{isBuy ? "Delivery address" : "Collection address"}</span>
+              </legend>
+
+              <label className="field field-wide">
+                <span className="field-label">Full address</span>
+                <textarea
+                  name="address"
+                  rows="3"
+                  required
+                  value={data.address}
+                  onChange={change}
+                  placeholder="House number & street, Town/City, Postcode"
+                />
+              </label>
+            </fieldset>
+
+            <button className="btn-primary btn-order" type="submit">
               {isBuy && "Place order →"}
               {isSell && "Submit item for review →"}
               {isSwap && "Submit swap request →"}
             </button>
-
-            {isBuy && (
-              <p className="pay-note">💳 Remember — you only pay after we deliver, and there is no delivery fee.</p>
-            )}
           </form>
         </main>
 
-        <footer className="foot">© 2024 Kensington Cart — Buy · Sell · Swap · United Kingdom</footer>
+        <footer className="foot">© 2026 Kensington Cart — Buy · Sell · Swap · United Kingdom</footer>
       </div>
     );
   }
