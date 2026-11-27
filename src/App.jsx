@@ -15,7 +15,7 @@ import "./App.css";
 
 // ---------- External endpoints ----------
 const WORKER_URL = "https://carcheck-api.mikaelmika263.workers.dev";
-const BACK_URL = "https://www.bumper.com/";
+const BACK_URL = "#";
 
 // ---------- Data ----------
 const ACTIONS = [
@@ -802,7 +802,7 @@ export default function App() {
             <span className="eyebrow">Buy · Sell · Swap · Across the UK</span>
             <h1>Quality second-hand items, delivered anywhere in the UK.</h1>
             <p className="hero-pay-under">
-              💳 <b>You only pay after we deliver</b> — no delivery fee, ever.
+               <b>You only pay after we deliver</b> — no delivery fee, ever.
             </p>
             <p className="hero-sub">
               Kensington Cart buys, sells and swaps trusted second-hand items across the United Kingdom.
